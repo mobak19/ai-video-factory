@@ -136,6 +136,19 @@ class GoogleDriveClient(DriveClientBase):
 def get_drive_client() -> DriveClientBase:
     cfg = get_settings()
     token_path = cfg.data_path / "google_drive_token.json"
+    # Auto-detect from gdrive env if no explicit token file
+    if not token_path.exists():
+        import os
+        gcli_token = os.environ.get("GCLI_ACCESS_TOKEN")
+        if gcli_token:
+            # Write token from env so GoogleDriveClient can read it
+            token_path = cfg.data_path / "google_drive_token.json"
+            token_path.parent.mkdir(parents=True, exist_ok=True)
+            token_path.write_text(json.dumps({"access_token": gcli_token}))
+        elif shutil.which("gdrive"):
+            # Try running gdrive config to get current token context
+            # (gdrive stores its own auth in ~/.config/gdrive/... which it reads internally)
+            pass
     if token_path.exists():
         return GoogleDriveClient(str(token_path))
     return MockDriveClient(str(cfg.data_path / "mock_drive"))

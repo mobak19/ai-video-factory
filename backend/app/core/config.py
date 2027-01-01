@@ -94,6 +94,7 @@ class Settings(BaseSettings):
     GOOGLE_CLIENT_SECRET: str = ""
     GOOGLE_REDIRECT_URI: str = "http://localhost:8000/api/v1/auth/google/callback"
     GOOGLE_DRIVE_ROOT_FOLDER: str = "AI_Video_Factory"
+    GOOGLE_DRIVE_TOKEN_PATH: str = ""  # Path to token JSON; if empty, auto-detects from gdrive env
     YOUTUBE_CLIENT_ID: str = ""
     YOUTUBE_CLIENT_SECRET: str = ""
     YOUTUBE_REDIRECT_URI: str = "http://localhost:8000/api/v1/auth/youtube/callback"
