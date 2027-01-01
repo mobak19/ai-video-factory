@@ -1,0 +1,52 @@
+{
+  "id": "wf_17_pause_and_resume",
+  "name": "System Pause & Resume",
+  "description": "FlowStack modular workflow for System Pause & Resume",
+  "nodes": {
+    "n1": {
+      "id": "n1",
+      "type": "trigger",
+      "label": "Manual/Webhook Trigger",
+      "name": "start",
+      "parameters": {
+        "interval_minutes": 5,
+        "mode": "manual"
+      },
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "enabled": true
+    },
+    "n2": {
+      "id": "n2",
+      "type": "http",
+      "label": "Backend GET /api/v1/system/status",
+      "name": "backend_call",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v1/system/status",
+        "method": "GET",
+        "timeout": 30,
+        "headers": {
+          "X-Internal-API-Key": "{{ secrets.INTERNAL_API_KEY }}"
+        }
+      },
+      "position": {
+        "x": 380,
+        "y": 160
+      },
+      "enabled": true
+    }
+  },
+  "connections": {
+    "n1": [
+      {
+        "from_node_id": "n1",
+        "from_port": "output",
+        "to_node_id": "n2",
+        "to_port": "input",
+        "label": ""
+      }
+    ]
+  }
+}

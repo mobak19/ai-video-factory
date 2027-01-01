@@ -1,0 +1,30 @@
+providers:
+  - id: mock_video
+    enabled: true
+    type: mock
+    priority: 99
+    automation_permission_verified: true
+    max_concurrent_jobs: 1
+    is_paid: false
+    supported_aspect_ratios:
+      - "9:16"
+    supported_durations:
+      - 5
+      - 8
+    native_audio: false
+    requires_manual_authentication: false
+
+  - id: browser_provider_template
+    enabled: false
+    type: browser
+    priority: 1
+    automation_permission_verified: false
+    max_concurrent_jobs: 1
+    is_paid: false
+    supported_aspect_ratios:
+      - "9:16"
+    supported_durations:
+      - 5
+    native_audio: false
+    requires_manual_authentication: true
+    notes: "Disabled until provider Terms of Service and selectors are verified."

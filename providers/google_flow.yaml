@@ -1,0 +1,29 @@
+# Google Flow (Google Labs) Browser Automation Selector Template
+# IMPORTANT:
+# 1. Verify Google Labs / Flow Terms of Service before enabling.
+# 2. Log in manually using: .venv/bin/python scripts/login_browser_provider.py google_flow
+# 3. Inspect the live DOM in Chrome DevTools and replace the placeholder selectors below.
+# 4. Only then set automation_permission_verified: true.
+
+provider_id: google_flow
+automation_permission_verified: false
+base_url: "https://labs.google/fx/tools/flow"
+
+capabilities:
+  supported_aspect_ratios:
+    - "9:16"
+    - "16:9"
+  supported_durations:
+    - 5
+    - 8
+  supports_native_audio: true
+
+selectors:
+  # Replace these placeholders with verified Playwright locators from the live page
+  authenticated_marker: "REPLACE_WITH_LOGGED_IN_USER_AVATAR_OR_CREATE_BUTTON"
+  prompt_input: "REPLACE_WITH_PROMPT_TEXTAREA_SELECTOR"
+  aspect_ratio_button: "REPLACE_WITH_9_16_RATIO_SELECTOR"
+  submit_button: "REPLACE_WITH_GENERATE_BUTTON_SELECTOR"
+  generation_complete_marker: "REPLACE_WITH_VIDEO_READY_SELECTOR"
+  download_button: "REPLACE_WITH_DOWNLOAD_BUTTON_SELECTOR"
+  credit_balance_text: "REPLACE_WITH_CREDITS_COUNTER_SELECTOR"

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+credentials.json
+token.json
+client_secret*.json
+
+# Browser profiles & sessions (NEVER commit)
+browser_profiles/
+*.cookies
+storage_state*.json
+
+# Runtime data & media
+data/
+logs/
+tmp/
+*.mp4
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.srt
+*.ass
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# OS
+.DS_Store
+Thumbs.db

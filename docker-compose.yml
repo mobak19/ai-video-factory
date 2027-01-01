@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: videofactory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_db_password}
+      POSTGRES_DB: video_factory
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U videofactory -d video_factory"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://videofactory:${POSTGRES_PASSWORD:-changeme_db_password}@db:5432/video_factory
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./browser_profiles:/app/browser_profiles
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: on-failure:5
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://videofactory:${POSTGRES_PASSWORD:-changeme_db_password}@db:5432/video_factory
+    command: ["python", "-m", "workers.scheduler"]
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  watchdog:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: on-failure:5
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://videofactory:${POSTGRES_PASSWORD:-changeme_db_password}@db:5432/video_factory
+    command: ["python", "-m", "workers.watchdog"]
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
