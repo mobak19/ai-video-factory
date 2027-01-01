@@ -49,8 +49,29 @@ class EdgeTTSProvider(TTSProvider):
         out.parent.mkdir(parents=True, exist_ok=True)
         mp3_tmp = out.with_suffix(".mp3")
 
-        communicate = edge_tts.Communicate(text=text, voice=chosen_voice, rate=rate_str)
-        await communicate.save(str(mp3_tmp))
+        import logging
+        _log = logging.getLogger(__name__)
+
+        last_exc = None
+        for attempt in range(3):
+            try:
+                communicate = edge_tts.Communicate(text=text, voice=chosen_voice, rate=rate_str)
+                await communicate.save(str(mp3_tmp))
+                last_exc = None
+                break
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                _log.warning("EdgeTTS attempt %d failed: %s", attempt + 1, exc)
+                try:
+                    mp3_tmp.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                await asyncio.sleep(2 ** attempt)
+        if last_exc is not None:
+            _log.warning("EdgeTTS unavailable; falling back to silent TTS track.")
+            return await MockSilentTTSProvider().synthesize(
+                text, output_path, voice=voice, language=language, rate=rate
+            )
 
         if out.suffix.lower() != ".mp3":
             cmd = [
